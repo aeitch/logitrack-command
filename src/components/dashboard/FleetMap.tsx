@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Navigation, Route, Truck } from 'lucide-react';
+import { Navigation, Route, Truck } from 'lucide-react';
 
 interface Vehicle {
   id: string;
@@ -28,6 +28,7 @@ export function FleetMap() {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const intervalRef = useRef<NodeJS.Timeout>();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const initialVehicles = generateVehicles(150);
@@ -48,47 +49,61 @@ export function FleetMap() {
     };
   }, []);
 
-  // Draw on canvas
-  useEffect(() => {
+  const drawMap = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width * window.devicePixelRatio;
-    canvas.height = rect.height * window.devicePixelRatio;
-    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    const rect = container.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    canvas.style.width = `${rect.width}px`;
+    canvas.style.height = `${rect.height}px`;
+    ctx.scale(dpr, dpr);
 
-    // Clear canvas
+    const width = rect.width;
+    const height = rect.height;
+
+    // Clear canvas with dark background
     ctx.fillStyle = '#0A1628';
-    ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.fillRect(0, 0, width, height);
 
     // Draw grid
     ctx.strokeStyle = '#1a2d4a';
     ctx.lineWidth = 0.5;
-    for (let i = 0; i < rect.width; i += 40) {
+    for (let i = 0; i < width; i += 50) {
       ctx.beginPath();
       ctx.moveTo(i, 0);
-      ctx.lineTo(i, rect.height);
+      ctx.lineTo(i, height);
       ctx.stroke();
     }
-    for (let i = 0; i < rect.height; i += 40) {
+    for (let i = 0; i < height; i += 50) {
       ctx.beginPath();
       ctx.moveTo(0, i);
-      ctx.lineTo(rect.width, i);
+      ctx.lineTo(width, i);
       ctx.stroke();
     }
 
-    // Draw optimized route (green)
+    // Draw optimized route (green solid)
     ctx.strokeStyle = '#14B8A6';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(rect.width * 0.2, rect.height * 0.3);
-    ctx.lineTo(rect.width * 0.4, rect.height * 0.25);
-    ctx.lineTo(rect.width * 0.6, rect.height * 0.35);
-    ctx.lineTo(rect.width * 0.8, rect.height * 0.3);
+    ctx.moveTo(width * 0.15, height * 0.35);
+    ctx.bezierCurveTo(
+      width * 0.3, height * 0.2,
+      width * 0.5, height * 0.3,
+      width * 0.7, height * 0.25
+    );
+    ctx.bezierCurveTo(
+      width * 0.8, height * 0.22,
+      width * 0.85, height * 0.3,
+      width * 0.9, height * 0.35
+    );
     ctx.stroke();
 
     // Draw old route (red dashed)
@@ -96,119 +111,143 @@ export function FleetMap() {
     ctx.lineWidth = 2;
     ctx.setLineDash([8, 4]);
     ctx.beginPath();
-    ctx.moveTo(rect.width * 0.2, rect.height * 0.3);
-    ctx.lineTo(rect.width * 0.25, rect.height * 0.5);
-    ctx.lineTo(rect.width * 0.5, rect.height * 0.6);
-    ctx.lineTo(rect.width * 0.75, rect.height * 0.4);
-    ctx.lineTo(rect.width * 0.8, rect.height * 0.3);
+    ctx.moveTo(width * 0.15, height * 0.35);
+    ctx.bezierCurveTo(
+      width * 0.25, height * 0.55,
+      width * 0.45, height * 0.7,
+      width * 0.6, height * 0.55
+    );
+    ctx.bezierCurveTo(
+      width * 0.75, height * 0.4,
+      width * 0.85, height * 0.45,
+      width * 0.9, height * 0.35
+    );
     ctx.stroke();
     ctx.setLineDash([]);
 
     // Draw vehicles
     vehicles.forEach(v => {
-      const x = ((v.lng + 122.6) / 0.5) * rect.width;
-      const y = ((37.95 - v.lat) / 0.5) * rect.height;
+      const x = ((v.lng + 122.6) / 0.5) * width;
+      const y = ((37.95 - v.lat) / 0.5) * height;
       
-      if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = v.status === 'active' ? '#14B8A6' : v.status === 'alert' ? '#EF4444' : '#6B7280';
-        ctx.fill();
-        
-        // Glow effect
+      if (x >= 0 && x <= width && y >= 0 && y <= height) {
+        // Outer glow
         ctx.beginPath();
         ctx.arc(x, y, 6, 0, Math.PI * 2);
-        ctx.strokeStyle = v.status === 'active' ? '#14B8A660' : v.status === 'alert' ? '#EF444460' : '#6B728060';
-        ctx.lineWidth = 2;
-        ctx.stroke();
+        ctx.fillStyle = v.status === 'active' 
+          ? 'rgba(20, 184, 166, 0.3)' 
+          : v.status === 'alert' 
+            ? 'rgba(239, 68, 68, 0.3)' 
+            : 'rgba(107, 114, 128, 0.3)';
+        ctx.fill();
+        
+        // Inner dot
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = v.status === 'active' 
+          ? '#14B8A6' 
+          : v.status === 'alert' 
+            ? '#EF4444' 
+            : '#6B7280';
+        ctx.fill();
       }
     });
   }, [vehicles]);
+
+  useEffect(() => {
+    drawMap();
+    
+    const handleResize = () => drawMap();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [drawMap]);
 
   const activeCount = vehicles.filter(v => v.status === 'active').length;
   const alertCount = vehicles.filter(v => v.status === 'alert').length;
 
   return (
-    <div className="relative h-full w-full rounded-xl overflow-hidden border border-border/50 bg-[#0A1628]">
+    <div 
+      ref={containerRef}
+      className="relative h-full w-full rounded-xl overflow-hidden border border-border/50 bg-[#0A1628]"
+    >
       <canvas 
         ref={canvasRef}
-        className="absolute inset-0 w-full h-full"
-        style={{ width: '100%', height: '100%' }}
+        className="absolute inset-0"
       />
 
-      {/* Route Legend */}
+      {/* Route Legend - Top Left */}
       <motion.div 
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
-        className="absolute top-4 left-4 glass-panel p-4 z-10"
+        className="absolute top-3 left-3 glass-panel p-3 z-10 max-w-[200px]"
       >
-        <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-          <Route className="w-4 h-4 text-primary" />
+        <h4 className="text-xs font-semibold text-foreground mb-2 flex items-center gap-1.5">
+          <Route className="w-3.5 h-3.5 text-primary" />
           Intelligent Route Suggestions
         </h4>
-        <div className="space-y-2 text-xs">
+        <div className="space-y-1.5 text-[10px]">
           <div className="flex items-center gap-2">
-            <div className="w-4 h-0.5 bg-destructive" style={{ borderStyle: 'dashed' }}></div>
+            <div className="w-4 h-[2px] bg-destructive" style={{ borderStyle: 'dashed' }}></div>
             <span className="text-muted-foreground">Old Route</span>
-            <span className="text-destructive font-mono">1h 45m</span>
+            <span className="text-destructive font-mono ml-auto">1h 45m</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-4 h-0.5 bg-primary"></div>
+            <div className="w-4 h-[2px] bg-primary"></div>
             <span className="text-muted-foreground">Optimized Route</span>
-            <span className="text-primary font-mono">1h 10m</span>
+            <span className="text-primary font-mono ml-auto">1h 10m</span>
           </div>
         </div>
-        <div className="mt-3 pt-3 border-t border-border">
-          <div className="flex items-center justify-between">
-            <span className="text-muted-foreground text-xs">Time Saved:</span>
+        <div className="mt-2 pt-2 border-t border-border">
+          <div className="flex items-center justify-between text-[10px]">
+            <span className="text-muted-foreground">Time Saved:</span>
             <span className="text-success font-bold font-mono">35m</span>
           </div>
         </div>
       </motion.div>
 
-      {/* Stats Panel */}
+      {/* Stats Panel - Top Right */}
       <motion.div 
         initial={{ opacity: 0, x: 20 }}
         animate={{ opacity: 1, x: 0 }}
-        className="absolute top-4 right-4 glass-panel p-4 z-10"
+        className="absolute top-3 right-3 glass-panel p-3 z-10"
       >
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-3">
           <div className="text-center">
-            <div className="flex items-center justify-center gap-1 mb-1">
-              <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-xs text-muted-foreground">Active</span>
+            <div className="flex items-center justify-center gap-1 mb-0.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+              <span className="text-[10px] text-muted-foreground">Active</span>
             </div>
-            <span className="text-xl font-bold font-mono text-primary">{activeCount}</span>
+            <span className="text-lg font-bold font-mono text-primary">{activeCount}</span>
           </div>
           <div className="text-center">
-            <div className="flex items-center justify-center gap-1 mb-1">
-              <div className="w-2 h-2 rounded-full bg-destructive animate-pulse" />
-              <span className="text-xs text-muted-foreground">Alerts</span>
+            <div className="flex items-center justify-center gap-1 mb-0.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-destructive animate-pulse" />
+              <span className="text-[10px] text-muted-foreground">Alerts</span>
             </div>
-            <span className="text-xl font-bold font-mono text-destructive">{alertCount}</span>
+            <span className="text-lg font-bold font-mono text-destructive">{alertCount}</span>
           </div>
         </div>
       </motion.div>
 
-      {/* Active Vehicles Counter */}
+      {/* Active Vehicles Counter - Bottom Left */}
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="absolute bottom-4 left-4 glass-panel px-4 py-2 z-10"
+        className="absolute bottom-3 left-3 glass-panel px-3 py-2 z-10"
       >
-        <div className="flex items-center gap-3">
-          <Truck className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium">{vehicles.length} Total Vehicles Tracked</span>
+        <div className="flex items-center gap-2">
+          <Truck className="w-3.5 h-3.5 text-primary" />
+          <span className="text-xs font-medium">{vehicles.length} Total Vehicles Tracked</span>
         </div>
       </motion.div>
 
-      {/* Coordinates display */}
+      {/* Coordinates display - Bottom Right */}
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="absolute bottom-4 right-4 glass-panel px-3 py-1.5 z-10"
+        className="absolute bottom-3 right-3 glass-panel px-2.5 py-1.5 z-10"
       >
-        <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
+        <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted-foreground">
           <Navigation className="w-3 h-3" />
           <span>37.7749°N, 122.4194°W</span>
         </div>
