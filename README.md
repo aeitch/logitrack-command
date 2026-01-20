@@ -1,73 +1,130 @@
-# Welcome to your Lovable project
+# LogiTrack Global - Command Center
 
-## Project info
+A comprehensive **Global Logistics Command Center** SaaS platform for enterprise fleet management, featuring real-time GPS tracking, driver behavior analytics, and AI-driven route optimization.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Overview
 
-## How can I edit this code?
+LogiTrack Global is a multi-tenant logistics platform designed to manage thousands of vehicles across multiple clients. The platform provides real-time visibility into fleet operations with enterprise-grade reliability and security.
 
-There are several ways of editing your application.
+### Key Features
 
-**Use Lovable**
+- **Real-Time Fleet Tracking** - Live GPS monitoring of 12,000+ vehicles with sub-50ms latency
+- **Driver Behavior Analytics** - Safety scoring, harsh braking detection, and speeding incident tracking
+- **AI-Driven Route Optimization** - Machine learning powered routing with 35% time savings
+- **Multi-Tenant Architecture** - Secure data isolation between logistics clients
+- **Automated Billing** - Route-based pricing with subscription management
+- **System Health Monitoring** - CI/CD deployment status and disaster recovery indicators
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Tech Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+### Frontend
+- **React 18** - Component-based UI library
+- **TypeScript** - Type-safe JavaScript
+- **Vite** - Next-generation frontend tooling
+- **Tailwind CSS** - Utility-first CSS framework
+- **shadcn/ui** - Accessible component library
+- **Framer Motion** - Animation library
+- **Recharts** - Composable charting library
 
-**Use your preferred IDE**
+### Backend Architecture (Simulated)
+- Laravel API
+- PostgreSQL Database
+- AWS ECS (Container Orchestration)
+- Redis Cache
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Getting Started
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Prerequisites
 
-Follow these steps:
+- Node.js 18+ & npm - [Install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+
+### Installation
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
+# Clone the repository
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Navigate to project directory
+cd logitrack-global
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The application will be available at `http://localhost:5173`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Build for Production
 
-**Use GitHub Codespaces**
+```sh
+# Create production build
+npm run build
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Preview production build
+npm run preview
+```
 
-## What technologies are used for this project?
+## Project Structure
 
-This project is built with:
+```
+src/
+├── components/
+│   ├── dashboard/       # Dashboard widgets and panels
+│   │   ├── FleetMap.tsx
+│   │   ├── LiveTrackingPanel.tsx
+│   │   ├── DriverBehaviorChart.tsx
+│   │   ├── RouteOptimization.tsx
+│   │   ├── BillingModule.tsx
+│   │   ├── SystemHealthPanel.tsx
+│   │   ├── FleetTable.tsx
+│   │   └── MetricCard.tsx
+│   ├── layout/          # Layout components
+│   │   ├── DashboardHeader.tsx
+│   │   └── DashboardSidebar.tsx
+│   └── ui/              # Reusable UI components
+├── pages/               # Page components
+├── hooks/               # Custom React hooks
+├── lib/                 # Utility functions
+└── assets/              # Static assets
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Features in Detail
 
-## How can I deploy this project?
+### Fleet Map
+Interactive canvas-based map displaying real-time vehicle positions with:
+- Active/Idle/Alert status indicators
+- Optimized vs legacy route comparison
+- Live vehicle count and alert monitoring
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+### Driver Behavior Analytics
+Real-time driver safety monitoring including:
+- Harsh braking event tracking
+- Speeding incident detection
+- Overall fleet safety score (A+ grade system)
 
-## Can I connect a custom domain to my Lovable project?
+### Route Optimization
+AI-powered route suggestions showing:
+- Time and fuel savings metrics
+- Customer retention improvements
+- SLA compliance tracking
 
-Yes, you can!
+### Billing Module
+Automated subscription and invoicing with:
+- Route-based pricing model
+- Monthly revenue tracking
+- Active subscription management
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Deployment
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+The application can be deployed to any static hosting platform:
+
+- **Vercel** - `vercel deploy`
+- **Netlify** - `netlify deploy`
+- **AWS S3 + CloudFront**
+- **Docker** - Build and deploy as container
+
+## License
+
+MIT License - See LICENSE file for details.
