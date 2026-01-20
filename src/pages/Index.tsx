@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Truck, Activity, Zap, Users, Map, BarChart3, CreditCard, Shield } from 'lucide-react';
+import { Truck, Activity, Zap, Users, Map } from 'lucide-react';
 import { DashboardSidebar } from '@/components/layout/DashboardSidebar';
 import { DashboardHeader } from '@/components/layout/DashboardHeader';
 import { MetricCard } from '@/components/dashboard/MetricCard';
@@ -10,10 +9,8 @@ import { FleetTable } from '@/components/dashboard/FleetTable';
 import { SystemHealthPanel } from '@/components/dashboard/SystemHealthPanel';
 import { BillingModule } from '@/components/dashboard/BillingModule';
 import { RouteOptimization } from '@/components/dashboard/RouteOptimization';
-import { Suspense, lazy } from 'react';
-
-// Lazy load the map component as it's heavy
-const FleetMap = lazy(() => import('@/components/dashboard/FleetMap').then(m => ({ default: m.FleetMap })));
+import { FleetMap } from '@/components/dashboard/FleetMap';
+import { Suspense } from 'react';
 
 const MapFallback = () => (
   <div className="glass-panel-dark h-full flex items-center justify-center">
