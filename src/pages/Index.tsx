@@ -29,12 +29,12 @@ const Index = () => {
       <div className="flex-1 flex flex-col min-w-0">
         <DashboardHeader />
         
-        <main className="flex-1 p-6 overflow-auto">
+        <main className="flex-1 p-4 lg:p-6 overflow-auto">
           {/* Top Metrics Row */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-4 lg:mb-6"
           >
             <MetricCard
               title="Total Active Vehicles"
@@ -74,36 +74,36 @@ const Index = () => {
             />
           </motion.div>
 
-          {/* Main Content Grid */}
-          <div className="grid grid-cols-12 gap-4">
-            {/* Map Section - Takes 8 columns */}
+          {/* Map + Live Tracking Row */}
+          <div className="flex flex-col xl:flex-row gap-4 mb-4 lg:mb-6">
             <motion.div 
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1 }}
-              className="col-span-12 xl:col-span-8 h-[400px]"
+              className="flex-1 xl:flex-[2] h-[350px] lg:h-[380px]"
             >
               <Suspense fallback={<MapFallback />}>
                 <FleetMap />
               </Suspense>
             </motion.div>
 
-            {/* Right Side Panel - Takes 4 columns */}
             <motion.div 
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2 }}
-              className="col-span-12 xl:col-span-4 h-[400px]"
+              className="xl:w-[380px] h-[350px] lg:h-[380px]"
             >
               <LiveTrackingPanel />
             </motion.div>
+          </div>
 
-            {/* Bottom Row - Analytics & System Health */}
+          {/* Analytics Row - 4 equal cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-4 lg:mb-6">
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="col-span-12 lg:col-span-6 xl:col-span-4 h-[320px]"
+              className="h-[320px]"
             >
               <DriverBehaviorChart />
             </motion.div>
@@ -112,7 +112,7 @@ const Index = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 }}
-              className="col-span-12 lg:col-span-6 xl:col-span-3 h-[320px]"
+              className="h-[320px]"
             >
               <RouteOptimization />
             </motion.div>
@@ -121,7 +121,7 @@ const Index = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="col-span-12 lg:col-span-6 xl:col-span-3 h-[320px]"
+              className="h-[320px]"
             >
               <BillingModule />
             </motion.div>
@@ -130,21 +130,20 @@ const Index = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45 }}
-              className="col-span-12 lg:col-span-6 xl:col-span-2 h-[320px]"
+              className="h-[320px]"
             >
               <SystemHealthPanel />
             </motion.div>
-
-            {/* Fleet Table - Full Width */}
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="col-span-12"
-            >
-              <FleetTable />
-            </motion.div>
           </div>
+
+          {/* Fleet Table - Full Width */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+          >
+            <FleetTable />
+          </motion.div>
         </main>
       </div>
     </div>
