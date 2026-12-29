@@ -1,130 +1,51 @@
-# LogiTrack Global - Command Center
+# LogiTrack — Fleet Command Center
 
-A comprehensive **Global Logistics Command Center** SaaS platform for enterprise fleet management, featuring real-time GPS tracking, driver behavior analytics, and AI-driven route optimization.
+**Repository type:** Frontend demonstration  
+**Maintained by:** [AEITCH](https://www.aeitch.com)
 
 ## Overview
 
-LogiTrack Global is a multi-tenant logistics platform designed to manage thousands of vehicles across multiple clients. The platform provides real-time visibility into fleet operations with enterprise-grade reliability and security.
+A multi-tenant fleet management dashboard concept for a logistics operator.
 
-### Key Features
+## Scope of this repository
 
-- **Real-Time Fleet Tracking** - Live GPS monitoring of 12,000+ vehicles with sub-50ms latency
-- **Driver Behavior Analytics** - Safety scoring, harsh braking detection, and speeding incident tracking
-- **AI-Driven Route Optimization** - Machine learning powered routing with 35% time savings
-- **Multi-Tenant Architecture** - Secure data isolation between logistics clients
-- **Automated Billing** - Route-based pricing with subscription management
-- **System Health Monitoring** - CI/CD deployment status and disaster recovery indicators
+This repository contains a frontend demonstration only. It was prepared to present the product concept, user experience and core workflows, and it runs entirely on sample data.
 
-## Tech Stack
+The production system, including its backend services, integrations, infrastructure and client data, was delivered under a non-disclosure agreement (NDA). For that reason it is not published here, and any names, figures or results shown in the interface are illustrative.
 
-### Frontend
-- **React 18** - Component-based UI library
-- **TypeScript** - Type-safe JavaScript
-- **Vite** - Next-generation frontend tooling
-- **Tailwind CSS** - Utility-first CSS framework
-- **shadcn/ui** - Accessible component library
-- **Framer Motion** - Animation library
-- **Recharts** - Composable charting library
+## Demonstrated capabilities
 
-### Backend Architecture (Simulated)
-- Laravel API
-- PostgreSQL Database
-- AWS ECS (Container Orchestration)
-- Redis Cache
+- Live map view of vehicles (Leaflet)
+- Driver behaviour and safety scoring screens
+- Route planning view
+- Tenant switcher for multiple logistics clients
+- Billing and system health panels
 
-## Getting Started
+## Demo technology stack
 
-### Prerequisites
+The technologies below apply to this demonstration only. The production system was built on a separate, client-specific architecture and technology stack, which is covered by the NDA and is not represented by this repository.
 
-- Node.js 18+ & npm - [Install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- React 18 with TypeScript, built with Vite
+- Tailwind CSS and shadcn/ui
+- Leaflet, Framer Motion, Recharts
 
-### Installation
+## Running the demo locally
 
-```sh
-# Clone the repository
-git clone <YOUR_GIT_URL>
+Prerequisites: Node.js 18 or later and npm.
 
-# Navigate to project directory
-cd logitrack-global
-
-# Install dependencies
+```bash
 npm install
-
-# Start development server
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173`
+The demo is then available at http://localhost:5173.
 
-### Build for Production
+## Confidentiality
 
-```sh
-# Create production build
-npm run build
+No client source code, credentials, personal data or proprietary business logic is included in this repository. Questions about the full engagement can be directed to AEITCH and will be answered within the limits of the applicable NDA.
 
-# Preview production build
-npm run preview
-```
+## About AEITCH
 
-## Project Structure
+AEITCH is a DevOps, cloud and software engineering company that designs, builds and operates software for startups and enterprises. Alongside client work, the team builds and runs its own products, including [ParkKaro](https://parkkaro.pk).
 
-```
-src/
-├── components/
-│   ├── dashboard/       # Dashboard widgets and panels
-│   │   ├── FleetMap.tsx
-│   │   ├── LiveTrackingPanel.tsx
-│   │   ├── DriverBehaviorChart.tsx
-│   │   ├── RouteOptimization.tsx
-│   │   ├── BillingModule.tsx
-│   │   ├── SystemHealthPanel.tsx
-│   │   ├── FleetTable.tsx
-│   │   └── MetricCard.tsx
-│   ├── layout/          # Layout components
-│   │   ├── DashboardHeader.tsx
-│   │   └── DashboardSidebar.tsx
-│   └── ui/              # Reusable UI components
-├── pages/               # Page components
-├── hooks/               # Custom React hooks
-├── lib/                 # Utility functions
-└── assets/              # Static assets
-```
-
-## Features in Detail
-
-### Fleet Map
-Interactive canvas-based map displaying real-time vehicle positions with:
-- Active/Idle/Alert status indicators
-- Optimized vs legacy route comparison
-- Live vehicle count and alert monitoring
-
-### Driver Behavior Analytics
-Real-time driver safety monitoring including:
-- Harsh braking event tracking
-- Speeding incident detection
-- Overall fleet safety score (A+ grade system)
-
-### Route Optimization
-AI-powered route suggestions showing:
-- Time and fuel savings metrics
-- Customer retention improvements
-- SLA compliance tracking
-
-### Billing Module
-Automated subscription and invoicing with:
-- Route-based pricing model
-- Monthly revenue tracking
-- Active subscription management
-
-## Deployment
-
-The application can be deployed to any static hosting platform:
-
-- **Vercel** - `vercel deploy`
-- **Netlify** - `netlify deploy`
-- **AWS S3 + CloudFront**
-- **Docker** - Build and deploy as container
-
-## License
-
-MIT License - See LICENSE file for details.
+To discuss a similar project, visit [www.aeitch.com](https://www.aeitch.com).
